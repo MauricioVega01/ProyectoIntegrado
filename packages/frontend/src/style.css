@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    background-color: #07080b;
+    color: #e4e4e7;
+    overflow: hidden;
+    height: 100%;
+    width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Scrollbars Técnicas Ultra-Finas de Cockpit */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #27272a #0b0c12;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090a0f;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #27272a;
+  border-radius: 4px;
+  border: 1px solid #090a0f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #3f3f46;
+}
+
+/* Utilidades para inputs de consola de alta precisión */
+@layer components {
+  .cockpit-input {
+    @apply h-10 sm:h-8 bg-[#131622] border border-zinc-600 rounded-lg px-3 sm:px-2.5 text-base sm:text-xs text-white placeholder:text-zinc-400 font-mono transition-all duration-150;
+  }
+
+  .cockpit-input:focus {
+    @apply outline-none border-red-500 ring-2 ring-red-500/25 bg-[#171b2a];
+  }
+
+  .cockpit-label {
+    @apply block text-[11px] sm:text-[10.5px] font-sans font-bold uppercase tracking-wider text-zinc-200 mb-1 select-none;
+  }
+
+  .cockpit-card {
+    @apply bg-[#0e111a] border border-zinc-700/80 rounded-xl shadow-xl;
+  }
+}
